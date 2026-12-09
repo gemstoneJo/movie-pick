@@ -34,3 +34,16 @@ export type Review = {
   rating: number;
   comment: string;
 };
+
+// 데이터 불러오기 상태
+export type LoadStatus = "loading" | "success" | "error";
+
+// 현재 화면의 종류
+export type ViewMode = "list" | "detail";
+
+// 리뷰 작성 폼 입력값
+export type ReviewInput = {
+  author: string;
+  rating: number;
+  comment: string;
+};
