@@ -1,11 +1,14 @@
 import Header from "./components/Header";
-import MovieInfo from "./components/MovieInfo";
-import Synopsis from "./components/Synopsis";
-import CastList from "./components/CastList";
-import ReviewList from "./components/ReviewList";
-import RecommendedMovies from "./components/RecommendedMovies";
+// import MovieInfo from "./components/MovieInfo";
+// import Synopsis from "./components/Synopsis";
+// import CastList from "./components/CastList";
+// import ReviewList from "./components/ReviewList";
+// import RecommendedMovies from "./components/RecommendedMovies";
 import { useState, useEffect } from "react";
-import type { Movie, LoadStatus } from "./types";
+import type { Movie, LoadStatus, Genre } from "./types";
+import MovieList from "./components/MovieList";
+import SearchBar from "./components/SearchBar";
+import GenreFilter from "./components/GenreFilter";
 
 function App() {
   // ① 영화 데이터 상태
@@ -16,6 +19,12 @@ function App() {
 
   // ③ 오류 메시지 상태
   const [error, setError] = useState("");
+
+  // ★ 추가: 검색어 상태
+  const [keyword, setKeyword] = useState("");
+
+  // ★ 추가: 선택한 장르 상태
+  const [genre, setGenre] = useState<Genre | "전체">("전체");
 
   // ④ 서버에서 영화 데이터 불러오기
   async function loadMovies() {
@@ -46,6 +55,21 @@ function App() {
     loadMovies();
   }, []);
 
+  // ★ 추가: 검색어와 장르에 맞는 영화만 추출
+  const visibleMovies = movies.filter((movie) => {
+    // 영화 제목에 검색어가 포함되어 있는지 확인
+    const matchesKeyword = movie.title
+      .toLowerCase()
+      .includes(keyword.trim().toLowerCase());
+
+    // 전체 장르이거나 선택한 장르와 일치하는지 확인
+    const matchesGenre =
+      genre === "전체" || movie.category === genre;
+
+    // 두 조건을 모두 만족하는 영화만 반환
+    return matchesKeyword && matchesGenre;
+  });
+
   // ⑥ 데이터를 불러오는 중
   if (status === "loading") {
     return <p>불러오는 중...</p>;
@@ -69,13 +93,35 @@ function App() {
 
       <main className="pb-16">
         {/* 서버 데이터 연결 확인용 (임시) */}
-        <p>서버에서 불러온 영화: {movies.length}편</p>
+        {/* <p>서버에서 불러온 영화: {movies.length}편</p> */}
 
-        <MovieInfo />
+        {/* ★ 추가: 검색창 및 장르 필터 */}
+        <div className="mx-auto max-w-7xl px-6 pt-8">
+          <SearchBar
+            keyword={keyword}
+            onChange={setKeyword}
+          />
+
+          <GenreFilter
+            genre={genre}
+            onChange={setGenre}
+          />
+        </div>
+
+        {/* 검색 결과에 따른 영화 목록 표시 */}
+        {visibleMovies.length === 0 ? (
+          <p className="py-20 text-center text-gray-400">
+            검색 결과가 없습니다.
+          </p>
+        ) : (
+          <MovieList movies={visibleMovies} />
+        )}
+
+        {/* <MovieInfo />
         <Synopsis />
         <CastList />
         <ReviewList />
-        <RecommendedMovies />
+        <RecommendedMovies /> */}
       </main>
     </div>
   );
