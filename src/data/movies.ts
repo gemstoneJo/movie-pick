@@ -1,7 +1,6 @@
 import type { Movie } from "../types";
 
 export const movies: Movie[] = [
-  // 메인 영화
   {
     id: 1,
     title: "타이타닉",
@@ -52,7 +51,6 @@ export const movies: Movie[] = [
     ],
   },
 
-  // 추천 영화 1
   {
     id: 2,
     title: "반지의 제왕: 반지 원정대",
@@ -84,7 +82,6 @@ export const movies: Movie[] = [
     reviews: [],
   },
 
-  // 추천 영화 2
   {
     id: 3,
     title: "세 얼간이",
@@ -116,7 +113,6 @@ export const movies: Movie[] = [
     reviews: [],
   },
 
-  // 추천 영화 3
   {
     id: 4,
     title: "컨저링",
