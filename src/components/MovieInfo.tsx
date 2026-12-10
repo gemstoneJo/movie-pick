@@ -1,9 +1,13 @@
-import { movies } from "../data/movies";
+import type { Movie } from "../types";
 import { formatRuntime, getAgeRatingLabel } from "../utils/movie";
 
-function MovieInfo() {
-  const movie = movies[0];
+// ★ 추가: 부모에게 전달받을 Props 타입
+type Props = {
+  movie: Movie;
+};
 
+// ★ 수정: 선택한 영화를 Props로 전달받기
+function MovieInfo({ movie }: Props) {
   return (
     <section className="mx-auto max-w-6xl px-8 py-12">
       <div className="flex flex-col gap-10 md:flex-row md:items-center">
@@ -20,11 +24,10 @@ function MovieInfo() {
             01 — FEATURED FILM
           </p>
 
+          {/* ★ 수정: 고정된 영화 제목 대신 선택한 영화 제목 */}
           <h2 className="text-5xl font-bold tracking-widest md:text-7xl">
-            TITANIC
+            {movie.title}
           </h2>
-
-          <p className="mt-3 text-2xl text-gray-300">{movie.title}</p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="rounded-full border border-white/20 px-4 py-1">

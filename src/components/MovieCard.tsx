@@ -10,9 +10,13 @@ import {
 // 부모 컴포넌트에서 전달받을 Props 타입
 type Props = {
   movie: Movie;
+
+  // ★ 추가: 영화 선택 함수
+  onSelect: (id: number) => void;
 };
 
-export default function MovieCard({ movie }: Props) {
+// ★ 수정: movie와 onSelect를 함께 전달받기
+export default function MovieCard({ movie, onSelect }: Props) {
   // 평균 평점 계산
   const averageRating = getAverageRating(movie.reviews);
 
@@ -41,9 +45,7 @@ export default function MovieCard({ movie }: Props) {
         </p>
 
         {/* 상영 상태 */}
-        <p className="mt-2 text-sm text-gray-400">
-          {movie.showStatus}
-        </p>
+        <p className="mt-2 text-sm text-gray-400">{movie.showStatus}</p>
 
         {/* 평균 평점: 리뷰가 없으면 "리뷰 없음" 표시 */}
         <p className="mt-2 text-sm text-yellow-400">
@@ -56,6 +58,14 @@ export default function MovieCard({ movie }: Props) {
         <p className="mt-1 text-xs text-gray-400">
           리뷰 {movie.reviews.length}개
         </p>
+
+        {/* ★ 추가: 영화 상세 정보 버튼 */}
+        <button
+          className="mt-4 w-full cursor-pointer rounded-lg bg-[#d6b780] py-2 font-semibold text-black hover:bg-[#c4a36b]"
+          onClick={() => onSelect(movie.id)}
+        >
+          상세 정보
+        </button>
       </div>
     </div>
   );

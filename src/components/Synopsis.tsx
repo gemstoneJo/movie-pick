@@ -1,8 +1,12 @@
-import { movies } from "../data/movies";
+import type { Movie } from "../types";
 
-function Synopsis() {
-  const movie = movies[0];
+// ★ 추가: 부모에게 전달받을 Props 타입
+type Props = {
+  movie: Movie;
+};
 
+// ★ 수정: 선택한 영화 전달받기
+function Synopsis({ movie }: Props) {
   return (
     <section className="mx-auto max-w-6xl px-8 py-8">
       <div className="border-t border-white/10 pt-8">
