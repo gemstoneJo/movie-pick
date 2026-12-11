@@ -1,6 +1,6 @@
 import type { Movie } from "../types";
 
-// ★ 추가: 부모에게 전달받을 Props 타입
+//  부모에게 전달받을 Props 타입
 type Props = {
   movie: Movie;
 };

@@ -1,7 +1,7 @@
 import type { Movie } from "../types";
 import { formatRuntime } from "../utils/movie";
 
-// ★ 추가: 부모에게 전달받을 Props 타입
+//  부모에게 전달받을 Props 타입
 type Props = {
   movies: Movie[];
   selectedId: number;
@@ -9,7 +9,7 @@ type Props = {
 
 // ★ 수정: 전체 영화와 선택한 영화 ID 전달받기
 function RecommendedMovies({ movies, selectedId }: Props) {
-  // ★ 추가: 현재 선택한 영화를 제외한 나머지 영화
+  //  현재 선택한 영화를 제외한 나머지 영화
   const recommendedMovies = movies.filter((movie) => movie.id !== selectedId);
 
   return (

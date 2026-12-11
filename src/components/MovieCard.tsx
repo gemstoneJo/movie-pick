@@ -11,7 +11,7 @@ import {
 type Props = {
   movie: Movie;
 
-  // ★ 추가: 영화 선택 함수
+  // 영화 선택 함수
   onSelect: (id: number) => void;
 };
 
@@ -26,7 +26,7 @@ export default function MovieCard({ movie, onSelect }: Props) {
       <img
         src={movie.poster}
         alt={movie.title}
-        className="aspect-[2/3] w-full object-cover"
+        className="aspect-auto w-full object-cover"
       />
 
       {/* 영화 정보 */}
@@ -59,7 +59,7 @@ export default function MovieCard({ movie, onSelect }: Props) {
           리뷰 {movie.reviews.length}개
         </p>
 
-        {/* ★ 추가: 영화 상세 정보 버튼 */}
+        {/* 영화 상세 정보 버튼 */}
         <button
           className="mt-4 w-full cursor-pointer rounded-lg bg-[#d6b780] py-2 font-semibold text-black hover:bg-[#c4a36b]"
           onClick={() => onSelect(movie.id)}
